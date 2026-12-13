@@ -1,38 +1,37 @@
-# Bolt Apps
+# Boltex Apps
 
 > **Apps built before the kit migration?** See the upgrade steps in [COMPATIBILITY.md](docs/COMPATIBILITY.md#upgrading-apps-built-before-this-change).
 
-Small things people add to [Bolt](https://sparcle.app/bolt/) to do their job faster: a
+Small things people add to [Boltex by Sparcle](https://sparcle.app/boltex/) (formerly Bolt) to do their job faster: a
 snippet that cleans a list, a search prefix for a site you use every day, a launcher key
 that turns pasted CSV into a Markdown table.
 
 > **The gallery is not open yet.** You can read everything here, use the toolkit and build apps for yourself today.
-> This repository will become the community gallery of Bolt Apps. It opens only when
-> Bolt enforces each app's declared permissions at run time and shows them in plain
-> words when you install it, and when the rules and docs here are final. App submissions
-> open later. Fixes to the toolkit, the kit, the examples and the docs are welcome as pull
-> requests under Apache-2.0 with a Developer Certificate of Origin sign-off (`git commit -s`).
-> Pull requests that add a new app to `apps/` are closed until the gallery opens.
+> This repository will become the community gallery of Boltex Apps (`bolt-apps`). It opens once the
+> rules and docs here are ready for public submissions. Fixes to the toolkit, the kit, the
+> examples and the docs are welcome as pull requests under Apache-2.0 with a Developer
+> Certificate of Origin sign-off (`git commit -s`). Pull requests that add a new app to
+> `apps/` are closed until the gallery opens.
 
 ## Explore this repository
 
 | Area | What you will find |
 |---|---|
 | [Gallery](docs/gallery.md) | All example screens, GIF walkthroughs, and how each app is wired |
-| [Using Bolt Apps](docs/using-bolt-apps.md) | Installing `.boltpack` files, approving, keyboard shortcuts, and Vault grants inside Bolt |
-| [Widget & Feature Index](docs/widgets.md) | Every Bolt pane kind, visual, and capability with its minimum Bolt version |
+| [Using Boltex Apps](docs/using-bolt-apps.md) | Installing `.boltpack` files, approving, keyboard shortcuts, and Vault grants inside Boltex |
+| [Widget & Feature Index](docs/widgets.md) | Every Boltex pane kind, visual, and capability with its minimum version |
 | [Live Apps & Agents (0.1.186+)](docs/live-apps-and-agents.md) | Declarative `runtime: live` dashboards and SSE/ACP/WS agent starters |
 | [Local Demo Servers](demo-servers/README.md) | One-command local servers to run `live-pulse-ws`, `live-metrics-http`, `hermes-live`, and `acp-agent-live` |
 | [Quickstart & Rules Table](kit/examples/QUICKSTART.md) | Decision tree, four commands, ten hard rules, and platform limits |
-| [Anatomy of a Bolt App](docs/anatomy.md) | Which YAML key draws which part of the Bolt launcher and right pane |
-| [Roadmap](docs/roadmap.md) | What works today, 0.1.186+ live support, and d3 plot prototypes |
+| [Anatomy of a Boltex App](docs/anatomy.md) | Which YAML key draws which part of the Boltex launcher and right pane |
+| [Roadmap](docs/roadmap.md) | What works today, `0.1.186+` / `1.0+` live support, and d3 plot prototypes |
 | [Contributing](CONTRIBUTING.md) | How to submit fixes under Apache-2.0 with DCO sign-off |
 
-## What a Bolt App is
+## What a Boltex App is
 
-A **Bolt App** is a small add-on for Bolt that you build as a folder and install as a `.boltpack`. In Bolt 0.1.185 and newer, Settings, Bolt Apps is always visible (no Labs switch required), with local apps under Apps on this device; drag-and-drop a `.boltpack` into chat or the launcher, and press `F6` / `Shift+F6` / `Esc` to move focus between the list and right pane. Earlier Bolt versions call the same list User Apps (Settings, Desktop App, User Apps); the schema files keep the older `user-app` name.
+A **Boltex App** (package format `.boltpack`, repo `bolt-apps`) is a small add-on for Boltex that you build as a folder and install as a `.boltpack`. In Boltex (`0.1.185+` / `1.0+`), Settings, Boltex Apps is always visible (no Labs switch required), with local apps under Apps on this device; drag-and-drop a `.boltpack` into chat or the launcher, and press `F6` / `Shift+F6` / `Esc` to move focus between the list and right pane. Earlier builds call the same list Bolt Apps or User Apps (`Settings -> Desktop App -> User Apps`); the schema files keep the older `user-app` name.
 
-Bolt Apps extend what Bolt can do. Start with a snippet or a search prefix. Build an app that
+Boltex Apps extend what Boltex can do. Start with a snippet or a search prefix. Build an app that
 reshapes or recognizes what you paste, then pack it into a `.boltpack`, the main way to install
 one. For your own use you can also add a command or script that
 returns rows (the [toolkit](toolkit/README.md) packs it with `--personal`); the gallery accepts tier 1
@@ -44,13 +43,13 @@ you know what it can reach before you add it.
 
 ### What a personal pack can do to you
 
-A personal pack (`pack --personal`) with a script in it runs as you, on your computer, with your files and your network: there is no sandbox. Bolt shows the permissions listed in the pack when you install it, but it does not enforce them today, so they describe the pack, they do not limit it. Install only code you have read, from people you trust.
+Starting in **Boltex 1.0.0**, `runtime: bridge` apps enforce their declared filesystem, network, and environment permissions inside OS-level sandboxes (macOS Seatbelt, Linux Landlock/seccomp/rlimits, and Windows AppContainer/Job Object limits). Earlier `0.1.x` builds show the declared permissions at install time without OS-level sandboxing. Install only code you have inspected, from people you trust.
 
 In this repository:
 
-A Bolt App is a folder under [`apps/`](apps/) holding one or more of the things Bolt can
+A Boltex App is a folder under [`apps/`](apps/) holding one or more of the things Boltex can
 load, plus a `bolt-app.json` that describes it and carries its tests. It can be packed
-into a **Boltpack** (`.boltpack`), the signed file Bolt installs.
+into a **Boltpack** (`.boltpack`), the signed file Boltex installs.
 
 | What an app can hold | Folder | What it does |
 |---|---|---|
@@ -58,10 +57,10 @@ into a **Boltpack** (`.boltpack`), the signed file Bolt installs.
 | Search engine | `search_engines/` | A prefix that searches a site |
 | User App | `utilities/` | A launcher `=key` that reshapes what you paste (`runtime: transform`) or connects declaratively (`runtime: live`) |
 
-Bolt supports more kinds than these (skills, agents, connectors, detectors, compliance
+Boltex supports more kinds than these (skills, agents, connectors, detectors, compliance
 packs). The gallery supports snippets, search engines, transforms, and the opt-in zero-script
 declarative `runtime: live` lane (`--allow-live`). See
-[Extend Bolt](https://sparcle.app/docs/extend/) for everything Bolt can load today, and [Live Apps and Agents](docs/live-apps-and-agents.md) for declarative `runtime: live` apps and starter packs (`hermes-live`, `acp-agent-live`, `openclaw-live`, `nemoclaw-nim`, `ollama-live`, `live-metrics-http`, `live-pulse-ws`).
+[Extend Boltex](https://sparcle.app/docs/extend/) for everything Boltex can load today, and [Live Apps and Agents](docs/live-apps-and-agents.md) for declarative `runtime: live` apps and starter packs (`hermes-live`, `acp-agent-live`, `openclaw-live`, `nemoclaw-nim`, `ollama-live`, `live-metrics-http`, `live-pulse-ws`).
 
 ## See it in action
 
@@ -157,7 +156,7 @@ claims a lower one.
 | Tier | Means | In this gallery |
 |---|---|---|
 | 1 | **Data only.** Text and links: snippets, search engines. | Accepted after the check and a quick human look |
-| 2 | **Acts inside Bolt** on what you paste or type, with the permissions it declares shown when you add it. No commands, no network. | Accepted after the check and a quick human look |
+| 2 | **Acts inside Boltex** on what you paste or type, with the permissions it declares shown when you add it. No commands, no network. | Accepted after the check and a quick human look |
 | 3 | **Touches your system or the network.** Runs commands, reads files, calls outside services, gives an AI agent tools. | Zero-script declarative `runtime: live` apps (non-loopback `https://` or `wss://` endpoint, `live.allowed_hosts`, bounded actions) can be linted and packed for the community lane with `--allow-live` and **Reviewed by Sparcle**. Script, `bridge`, `http_local` and loopback apps stay personal (`--personal`) or approved inside your own company. |
 
 **Reviewed by Sparcle** means Sparcle checked this version's declared permissions and
@@ -168,26 +167,26 @@ device policy yet. An admin can allow only approved apps.
 
 ## Installing an app
 
-When the gallery opens, you will add an app from Bolt or from
+When the gallery opens, you will add an app from Boltex or from
 [sparcle.app](https://sparcle.app/docs/extend/gallery/). Until then you can copy an app by
 hand:
 
 - **Snippet:** Settings, Search & Commands, Snippets, Add snippet; paste the `content`.
 - **Search engine:** Settings, Search & Commands, Search Engines, Add engine.
 - **User App, main route (a pack):** pack the app (`./bolt-apps pack <folder>`, or `--personal`
-  for your own tier 3 app) and drop the `.boltpack` on the Bolt launcher or Bolt Apps. Bolt shows
+  for your own tier 3 app) and drop the `.boltpack` on the Boltex launcher or Boltex Apps. Boltex shows
   what the app can do and asks you to confirm.
 - **User App, for your own apps (a plain file):** Open Settings, then Desktop App. If User Apps is
   hidden, switch Settings to Advanced. Under User Apps, click Open folder, save the `.yaml` there,
   and click Reload.
   If the app says Needs approval, expand its row, choose Review and accept, and review
-  the files before clicking Accept. Bolt 0.1.181 shows this step for a manually installed
+  the files before clicking Accept. Boltex (`0.1.181+`) shows this step for a manually installed
   transform such as [CSV to Markdown](apps/csv-to-markdown).
 
 ## Toolkit: build your own
 
 The [`toolkit/`](toolkit/) folder holds `bolt-apps`, a small command that scaffolds an app from a
-working template, lints it, signs it and packs it into a `.boltpack` you can drop on Bolt. No
+working template, lints it, signs it and packs it into a `.boltpack` you can drop on Boltex. No
 account and no dependencies; see [toolkit/README.md](toolkit/README.md).
 
 ```
@@ -217,11 +216,11 @@ Needs Node 18+ and Python 3.9+. Want tiles, drill down with Back, a detail panel
 ./bolt-apps ship ~/my-apps/my-app
 ```
 
-Drop the `.boltpack` on the Bolt launcher or Bolt Apps; Bolt shows the review card (it rates a personal app high risk and says the pack is self-signed: both expected; install it), then Bolt's own "Install an unverified Bolt pack?" dialog (click Install). Then open Settings, Desktop App, User Apps (Bolt 0.1.185 and newer: Settings, Bolt Apps), expand the app and click Review and accept; every reship needs that again. `ship` raises the version each time (Bolt refuses a pack that is not newer than the installed one) and keeps one signing key. This personal pack is how a rich app ships: it runs a script and calls the network (tier 3), so the gallery does not take it.
+Drop the `.boltpack` on the Boltex launcher or Boltex Apps; Boltex shows the review card (it rates a personal app high risk and says the pack is self-signed: both expected; install it), then Boltex's own "Install an unverified Bolt pack?" dialog (click Install). Then open Settings, Boltex Apps (builds before `0.1.185`: Settings, Desktop App, User Apps), expand the app and click Review and accept; every reship needs that again. `ship` raises the version each time (Boltex refuses a pack that is not newer than the installed one) and keeps one signing key. This personal pack is how a rich app ships: it runs a script and calls the network (tier 3), so the gallery does not take it.
 [`kit/examples/acme-dash`](kit/examples/acme-dash) shows the same template with 8 views and three levels.
 Walkthrough with the row formats: <https://sparcle.app/docs/extend/rich-apps/>. Agents: [AGENTS.md](AGENTS.md) section 4c.
 
-**Compatibility:** older apps keep working in Bolt 0.1.184. An older Bolt refuses a whole pack that uses a newer widget. Read [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) before you hand out a pack that uses a new widget.
+**Compatibility:** older apps keep working in newer Boltex releases. An older build refuses a whole pack that uses a newer widget. Read [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) before you hand out a pack that uses a new widget.
 
 **Cold-agent run (manual):** `make cold-agent` (needs `COLD_AGENT_CMD`) gives a fresh agent only the public docs and a task, then runs lint, check and verify on what it built. It needs a live agent, so CI does not run it; CI runs only its offline checker on a good and a bad sample app. See [scripts/cold-agent.sh](scripts/cold-agent.sh).
 
@@ -266,9 +265,9 @@ Do not report a security problem in a public issue. See [SECURITY.md](SECURITY.m
 for the data the examples show, [privacy of this repository](PRIVACY.md), [trademarks](TRADEMARKS.md),
 and [legal notes](docs/LEGAL.md) (as is, no safety use). Company policies:
 [privacy](https://sparcle.app/privacy/) and [terms](https://sparcle.app/terms/). The Apache licence
-covers this repository, not the Bolt application.
+covers this repository, not the Boltex application.
 
-**Apps you build:** this repository is Apache-2.0 open source and contributions to the toolkit, kit, examples and docs are welcome under the same licence (DCO sign-off); new apps in the gallery are not open yet. An app you build with it is yours: you choose its licence (open source, internal or commercial). If you copy kit or engine code into your app, keep the Apache-2.0 notice (a copy of the LICENSE file) with that code. Bolt, the desktop application, is proprietary and is not part of this repo; apps Sparcle ships inside Bolt are Sparcle's unless their folder says otherwise. More in [legal notes](docs/LEGAL.md).
+**Apps you build:** this repository is Apache-2.0 open source and contributions to the toolkit, kit, examples and docs are welcome under the same licence (DCO sign-off); new apps in the gallery are not open yet. An app you build with it is yours: you choose its licence (open source, internal or commercial). If you copy kit or engine code into your app, keep the Apache-2.0 notice (a copy of the LICENSE file) with that code. Boltex by Sparcle, the desktop application, is proprietary and is not part of this repo; apps Sparcle ships inside Boltex are Sparcle's unless their folder says otherwise. More in [legal notes](docs/LEGAL.md).
 
 ## Licence
 

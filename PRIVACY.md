@@ -1,7 +1,7 @@
 # Privacy of this repository
 
 This note covers the code in this repository: the `bolt-apps` toolkit, the Python kit and
-engine, and the example apps. The company policy for the Bolt app and sparcle.app is at
+engine, and the example apps. The company policy for Boltex by Sparcle (formerly Bolt) and sparcle.app is at
 <https://sparcle.app/privacy/>. This note does not change it. If they ever differ, the company
 policy is the one to read, and please tell us at privacy@sparcle.app.
 
@@ -35,13 +35,13 @@ starts is `git`, and only to read local facts.
   You can delete this folder at any time.
 - The app folders you make with `new`.
 
-## Example apps and Bolt
+## Example apps and Boltex
 
-This repository does not run apps. Bolt does, on your own device, after you install a pack.
+This repository does not run apps. Boltex does, on your own device, after you install a pack.
 When you run an example that calls a web service, your device contacts that service directly.
 Sparcle does not receive those requests or their answers (the example scripts have no Sparcle
 address in them besides a user-agent text that names this repository). The service sees your IP
-address and what you asked for, and applies its own policy. What Bolt itself sends, if anything,
+address and what you asked for, and applies its own policy. What Boltex itself sends, if anything,
 is described in the company policy above.
 
 ## GitHub

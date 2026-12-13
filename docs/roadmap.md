@@ -1,10 +1,10 @@
-# Bolt Apps: what works today and what is coming
+# Boltex Apps: what works today and what is coming
 
-Last updated 2026-12-07. This page says what you can build with Bolt Apps now, and what we are working on. We do not give dates. If a thing is under "coming", it is not available yet.
+Last updated 2026-12-13. This page says what you can build with Boltex Apps (`bolt-apps`) now, and what we are working on. We do not give dates. If a thing is under "coming", it is not available yet.
 
 ## What works today
 
-Each row below is covered by this repository's tests; check the version note on each row. Bolt 0.1.185+ enforces `min_bolt_version` on `.boltpack` install (0.1.186 adds `runtime: live` streams and agents); set `min_bolt_version` to match the newest feature your app uses (the checker tells you).
+Each row below is covered by this repository's tests; check the version note on each row. Boltex (`0.1.185+` / `1.0+`) enforces `min_bolt_version` on `.boltpack` install (and `1.0.0` enforces OS sandboxes for `runtime: bridge` apps across macOS, Linux, and Windows); set `min_bolt_version` to match the newest feature your app uses (the checker tells you).
 
 | You want | What you write | Notes |
 |---|---|---|
@@ -19,25 +19,25 @@ Each row below is covered by this repository's tests; check the version note on 
 | A service map | `graph` | Draws nodes, status shapes and links (`0.1.184`) |
 | Several widgets in one view | `stack` | Tiles, a chart and a table together (`0.1.184`) |
 | A check before you ship | `bolt-apps lint`, `check`, `pack` | The checker works out the safety tier and refuses a lower claim |
-| A plain-words sheet at install | Bolt lists what a pack can do before it runs | You confirm it |
+| A plain-words sheet at install | Boltex lists what a pack can do before it runs | You confirm it |
 
-See [Anatomy of a Bolt App](anatomy.md) for which key draws what, and the [gallery](gallery.md) for the screens.
+See [Anatomy of a Boltex App](anatomy.md) for which key draws what, and the [gallery](gallery.md) for the screens.
 
 ## What we are working on (not available yet)
 
 | Idea | What it would let you do | State |
 |---|---|---|
-| Draw any d3 widget | Write d3 drawing code that Bolt would run isolated from the network, files and accounts. Bolt would supply the data, size, theme, keyboard handling and tooltips. Treemaps, sankeys, maps and your own layouts would use one contract. | Design stage. We have not proven the sandbox on every platform. |
-| Colour that means something | Green, amber and red on tile values, rings and list rows, taken from Bolt's theme | Planned |
+| Draw any d3 widget | Write d3 drawing code that Boltex would run isolated from the network, files and accounts. Boltex would supply the data, size, theme, keyboard handling and tooltips. Treemaps, sankeys, maps and your own layouts would use one contract. | Design stage. We have not proven the sandbox on every platform. |
+| Colour that means something | Green, amber and red on tile values, rings and list rows, taken from Boltex's theme | Planned |
 | Chart extensions | Stacked bars and areas, a forecast band, scatter and bubble | Planned |
 | Better loading | Show the last results at once with "updated 2 min ago, refreshing" | Planned |
 | Forms next to a chart | An input form inside the right pane | Under discussion |
 
-Pictures of the new widgets will appear here once they exist in Bolt itself. We will not show hand-drawn pictures as if they were Bolt.
+Pictures of the new widgets will appear here once they exist in Boltex itself. We will not show hand-drawn pictures as if they were Boltex.
 
-## d3 plot prototypes (design stage, not in Bolt yet)
+## d3 plot prototypes (design stage, not in Boltex yet)
 
-These are **not** Bolt screens and are **not** shipping in Bolt 0.1.186. These six pictures are prototypes: real d3 code drawn by a prototype of a plot widget in a test browser, with Bolt's colours and invented sample data. A Bolt App cannot draw them today, and no Bolt release has them yet. The idea: you write a small d3 script, hand Bolt your data, and Bolt draws it in the pane with its own keyboard handling, theme and tooltips, so a layout built from the d3 modules Bolt bundles could work without a new Bolt widget for each one. We have not yet proven that the drawing stays contained and responsive in Bolt on macOS and Windows. We give no dates.
+These are **not** Boltex screens and are **not** shipping in Boltex yet. These six pictures are prototypes: real d3 code drawn by a prototype of a plot widget in a test browser, with Boltex's colours and invented sample data. A Boltex App cannot draw them today, and no Boltex release has them yet. The idea: you write a small d3 script, hand Boltex your data, and Boltex draws it in the pane with its own keyboard handling, theme and tooltips, so a layout built from the d3 modules Boltex bundles could work without a new widget for each one. We have not yet proven that the drawing stays contained and responsive in Boltex on macOS and Windows. We give no dates.
 
 <table width="100%">
 <tr><th width="440">Prototype preview</th><th>Concept and sample data</th></tr>
@@ -69,8 +69,8 @@ These are **not** Bolt screens and are **not** shipping in Bolt 0.1.186. These s
 
 ## How we check ourselves
 
-We build sample apps and render them through the real Bolt widgets. When a sample shows something Bolt cannot draw, we write the gap down and fix it.
+We build sample apps and render them through the real Boltex widgets. When a sample shows something Boltex cannot draw, we write the gap down and fix it.
 
 ## Try it
 
-Pack an app with `bolt-apps pack`, then drop the `.boltpack` file on the Bolt launcher or into chat. Bolt shows what the pack can do before you confirm.
+Pack an app with `bolt-apps pack`, then drop the `.boltpack` file on the Boltex launcher or into chat. Boltex shows what the pack can do before you confirm.
