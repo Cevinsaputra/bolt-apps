@@ -1,20 +1,20 @@
 # Live Apps and Agents (`runtime: live`)
 
-> **Requires Bolt 0.1.186 or newer (`min_bolt_version: "0.1.186"`):** declarative `runtime: live` dashboards and ACP/SSE agent apps stream directly without local scripts.
+> **Requires Boltex `0.1.186+` / `1.0.0+` (`min_bolt_version: "0.1.186"`):** declarative `runtime: live` dashboards and ACP/SSE agent apps stream directly without local scripts.
 
-`runtime: live` connects Bolt directly to remote or loopback services over HTTP, SSE, WebSockets, or ACP without running any local shell command or script.
+`runtime: live` connects Boltex by Sparcle (formerly Bolt) directly to remote or loopback services over HTTP, SSE, WebSockets, or ACP without running any local shell command or script.
 
 ## 1. Choosing the right runtime
 
 | What you are connecting | Recommended runtime / transport | Runs local scripts? | Secret storage |
 | :--- | :--- | :--- | :--- |
-| Text reshaping inside Bolt | `runtime: transform` | No | None needed |
+| Text reshaping inside Boltex | `runtime: transform` | No | None needed |
 | One-shot loopback REST query | `runtime: http_local` | No | Loopback only |
 | Streaming chat, live dashboards, or remote HTTPS/WSS APIs | `runtime: live` | No | App-bound Vault grant via `vault_item_hint` |
 | Custom local CLI automation | `runtime: bridge` | Yes | Local CLI login / keychain |
 | Local or SSH interactive coding agent | Settings -> Agents (`stdio`, WS RPC, SSH, or OpenAI SSE) | Host process or remote endpoint | App-bound Vault grant |
 
-See [the rules table](../kit/examples/QUICKSTART.md#4-the-rules-table) for row, action, timeout, and pane field limits enforced by Bolt.
+See [the rules table](../kit/examples/QUICKSTART.md#4-the-rules-table) for row, action, timeout, and pane field limits enforced by Boltex.
 
 ## 2. `runtime: live` manifest shape
 
@@ -57,7 +57,7 @@ presentation:
 | `rows_path` | No | Dotted path inside a JSON object response (for example `models`) |
 | `headers` | No | Static headers or benign environment references; `Authorization` / `Cookie` / `Host` headers are refused |
 | `session_header` | No | Optional session continuity header name (for example `x-hermes-session-id`) |
-| `vault_item_hint` | No | Suggested Bolt Vault credential name linked silently at install/setup time |
+| `vault_item_hint` | No | Suggested Boltex Vault credential name linked silently at install/setup time |
 | `timeout_seconds` | No | Whole seconds from 1 to 60 for request completion |
 | `refresh_interval_secs` | No | Whole seconds from 5 to 3600 for live polling on `surface: dashboard` |
 | `pii_floor` | No | `masked`, `strict`, or `unmasked` baseline boundary policy |
@@ -67,9 +67,9 @@ presentation:
 ## 3. Trust boundaries (no local code execution)
 
 - **Zero script execution:** `runtime: live` refuses `bridge`, `http`, and `detect` blocks at load time. Never ship scripts alongside a `runtime: live` pack.
-- **Transport and SSRF checks:** Non-loopback endpoints require `https://` or `wss://`. Cloud metadata hosts, link-local ranges, unspecified addresses, embedded URL credentials, redirects off origin, and Bolt's reserved loopback ports (`13017-13027`, `15432-15441`) are refused both at validation time and at runtime.
-- **No secrets in YAML or logs:** Static or environment-forwarded `Authorization`, `Cookie`, and `Host` headers are rejected. Remote API credentials stay in Bolt Vault (`vault_item_hint`) under app-bound grants and never enter prompt context.
-- **Agent Gateway masking:** OpenAI-compatible agent traffic routed through Bolt's Agent Gateway masks secrets and PII before upstream egress and restores placeholders transparently in both buffered and streaming SSE responses.
+- **Transport and SSRF checks:** Non-loopback endpoints require `https://` or `wss://`. Cloud metadata hosts, link-local ranges, unspecified addresses, embedded URL credentials, redirects off origin, and Boltex's reserved loopback ports (`13017-13027`, `15432-15441`) are refused both at validation time and at runtime.
+- **No secrets in YAML or logs:** Static or environment-forwarded `Authorization`, `Cookie`, and `Host` headers are rejected. Remote API credentials stay in Boltex Vault (`vault_item_hint`) under app-bound grants and never enter prompt context.
+- **Agent Gateway masking:** OpenAI-compatible agent traffic routed through Boltex's Agent Gateway masks secrets and PII before upstream egress and restores placeholders transparently in both buffered and streaming SSE responses.
 
 ## 4. Starter packs in `kit/examples/`
 
@@ -108,11 +108,11 @@ In a second terminal, pack the starters you want to try:
 ./bolt-apps pack kit/examples/acp-agent-live --personal
 ```
 
-Drop the generated `.boltpack` files onto Bolt, confirm installation, and launch:
+Drop the generated `.boltpack` files onto Boltex, confirm installation, and launch:
 
 - `=live-pulse-ws` for the live WebSocket latency and throughput dashboard
 - `=live-metrics-http` for the 5-second HTTP polling dashboard
-- `/hermes-live` for streaming SSE agent chat (the live utilization gauge in the demo needs Bolt 0.1.182 or newer)
+- `/hermes-live` for streaming SSE agent chat (the live utilization gauge in the demo needs `0.1.182` or newer)
 - `/acp-agent-live` for ACP WebSocket agent chat
 
 See [`demo-servers/README.md`](../demo-servers/README.md) for endpoint routes, payload schemas, and standalone server commands.

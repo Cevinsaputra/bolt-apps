@@ -6,7 +6,7 @@ Short, plain, and not legal advice. The documents that matter are linked below.
 
 The files in this repository are under the [Apache License 2.0](../LICENSE). The copyright
 holder named in [NOTICE](../NOTICE) is Sparcle Inc. That licence covers this repository only.
-The Bolt application is separate software with its own terms:
+The Boltex by Sparcle desktop application is separate software with its own terms:
 <https://sparcle.app/terms/>.
 
 ## As is
@@ -25,8 +25,8 @@ An app you build with it is yours. You choose its licence: open source, internal
 If you copy kit or engine code into your app, the Apache-2.0 notice (a copy of the
 LICENSE file) must stay with that code.
 
-Bolt, the desktop application, is proprietary and is not part of this repository. Apps that
-Sparcle ships inside Bolt belong to Sparcle unless their folder says otherwise.
+Boltex by Sparcle (formerly Bolt), the desktop application, is proprietary and is not part of this repository. Apps that
+Sparcle ships inside Boltex belong to Sparcle unless their folder says otherwise.
 
 ## Do not rely on the examples for safety or money decisions
 

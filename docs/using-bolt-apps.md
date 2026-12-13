@@ -1,21 +1,21 @@
-# Using Bolt Apps inside Bolt
+# Using Boltex Apps inside Boltex
 
-This guide explains how to install, approve, launch, navigate, and manage Bolt Apps inside the Bolt desktop app. If you are building or packing an app, start at [kit/examples/QUICKSTART.md](../kit/examples/QUICKSTART.md) or [AGENTS.md](../AGENTS.md).
+This guide explains how to install, approve, launch, navigate, and manage Boltex Apps (`.boltpack` packages) inside the Boltex by Sparcle desktop app (formerly Bolt). If you are building or packing an app, start at [kit/examples/QUICKSTART.md](../kit/examples/QUICKSTART.md) or [AGENTS.md](../AGENTS.md).
 
 ## 1. Installing a Boltpack (`.boltpack`)
 
-A `.boltpack` is the main way to install a Bolt App:
+A `.boltpack` is the main way to install a Boltex App:
 
-1. **Drop it on the launcher or chat window**: drag a `.boltpack` file onto the Bolt launcher or into Bolt chat. (In Bolt 0.1.185 and newer, you can also open **Settings -> Bolt Apps** and drop it there.)
+1. **Drop it on the launcher or chat window**: drag a `.boltpack` file onto the Boltex launcher or into Boltex chat. (In `0.1.185+` and `1.0+`, you can also open **Settings -> Boltex Apps** and drop it there.)
    - **Never drop a `.boltpack` into Admin settings -> Utilities -> Bundles**: that slot accepts organization-signed enterprise bundles only and replies `"Bundle rejected"`.
-2. **Read the review card**: Bolt shows the app's name, declared permissions, safety tier, and signer before installing anything. Personal packs signed by you (`pack --personal`) show that they are self-signed.
-3. **Confirm and approve**: click **Install** on Bolt's confirmation dialog, then open **Settings -> Bolt Apps -> Apps on this device** (builds older than 0.1.185: **Settings -> Desktop App -> User Apps**), expand the app row, and click **Review and accept**.
-   - Every time you rebuild and reship a pack, Bolt asks you to approve the new files again.
-   - Bolt 0.1.185 and newer enforce `min_bolt_version` at install time so packs using newer features (`tabs`, `graph`, `runtime: live`) clearly report the required Bolt version.
+2. **Read the review card**: Boltex shows the app's name, declared permissions, safety tier, and signer before installing anything. Personal packs signed by you (`pack --personal`) show that they are self-signed.
+3. **Confirm and approve**: click **Install** on Boltex's confirmation dialog, then open **Settings -> Boltex Apps -> Apps on this device** (older `0.1.x` builds: **Settings -> Desktop App -> User Apps**), expand the app row, and click **Review and accept**.
+   - Every time you rebuild and reship a pack, Boltex asks you to approve the new files again.
+   - `0.1.185+` and `1.0+` enforce `min_bolt_version` at install time so packs using newer features (`tabs`, `graph`, `runtime: live`) clearly report the required version.
 
-For your own simple single-file YAML transforms without scripts, you can also open **Settings -> Bolt Apps** (older builds: **Settings -> Desktop App -> User Apps**, switch Settings to Advanced if hidden), open the User Apps folder, save `<id>.yaml` there, and reload.
+For your own simple single-file YAML transforms without scripts, you can also open **Settings -> Boltex Apps** (older builds: **Settings -> Desktop App -> User Apps**, switch Settings to Advanced if hidden), open the User Apps folder, save `<id>.yaml` there, and reload.
 
-## 2. Launching and navigating apps inside Bolt
+## 2. Launching and navigating apps inside Boltex
 
 | App kind | How to launch | What happens |
 |---|---|---|
@@ -34,8 +34,8 @@ For your own simple single-file YAML transforms without scripts, you can also op
 
 ## 3. Credentials and safety boundaries
 
-- **`runtime: live` apps (`0.1.186` preview)**: remote API tokens stay in **Bolt Vault** via `vault_item_hint` under app-bound grants. They do not run local shell commands or scripts and refuse static `Authorization`, `Cookie`, and `Host` headers. See [Live Apps and Agents](live-apps-and-agents.md).
-- **Personal script apps (`--personal`, tier 3)**: read API keys from the OS keychain (`bolt-app-<app-id>`) or `~/.config/<app-id>/.env` (owner-readable only). There is no sandbox for personal scripts: a script runs with your user account, files, and network, so install only code you have inspected.
+- **`runtime: live` apps (`0.1.186+`):** remote API tokens stay in **Boltex Vault** via `vault_item_hint` under app-bound grants. They do not run local shell commands or scripts and refuse static `Authorization`, `Cookie`, and `Host` headers. See [Live Apps and Agents](live-apps-and-agents.md).
+- **Personal script apps (`--personal`, tier 3):** read API keys from the OS keychain (`bolt-app-<app-id>`) or `~/.config/<app-id>/.env` (owner-readable only). In **Boltex 1.0.0**, `runtime: bridge` apps are confined inside OS sandboxes (macOS Seatbelt, Linux Landlock/seccomp/rlimits, Windows AppContainer/Job Object limits) matching their declared manifest permissions; earlier `0.1.x` builds had no sandbox for personal scripts, so always inspect code before installing.
 
 ## 4. Try the 0.1.186 live starters locally in 30 seconds
 
@@ -53,5 +53,5 @@ See [demo-servers/README.md](../demo-servers/README.md) for endpoints and ports.
 
 ## 5. Updating and removing apps
 
-- **Updating**: run `./bolt-apps ship <app-folder>` to bump the bundle version automatically (Bolt refuses to replace a pack unless the incoming version is newer) and drop the new `.boltpack` onto Bolt.
-- **Removing**: open **Settings -> Bolt Apps -> Apps on this device** (older builds: **Settings -> Desktop App -> User Apps**), use the **Remove** control (on the app's row in 181 and in the expanded panel on newer builds; see the Remove row in [QUICKSTART.md](../kit/examples/QUICKSTART.md#5-troubleshooting)). Never delete installed script files by hand, or stale install records can trigger `owned_by_other` on reinstall.
+- **Updating**: run `./bolt-apps ship <app-folder>` to bump the bundle version automatically (Boltex refuses to replace a pack unless the incoming version is newer) and drop the new `.boltpack` onto Boltex.
+- **Removing**: open **Settings -> Boltex Apps -> Apps on this device** (older builds: **Settings -> Desktop App -> User Apps**), use the **Remove** control (on the app's row in 181 and in the expanded panel on newer builds; see the Remove row in [QUICKSTART.md](../kit/examples/QUICKSTART.md#5-troubleshooting)). Never delete installed script files by hand, or stale install records can trigger `owned_by_other` on reinstall.

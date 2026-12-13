@@ -1,4 +1,4 @@
-# Contributing a Bolt App
+# Contributing a Boltex App
 
 > **The gallery of community apps is not open yet: app submissions open later.** This guide
 > describes how they will work. Fixes to the toolkit, the kit, the examples and the docs are
@@ -16,7 +16,7 @@ form.
 | Toolkit, kit, examples, `demo-servers/`, or docs | **Welcome now** | Run `node --test toolkit/test/*.test.mjs` and `(cd kit/python && python3 -m unittest discover -s tests)`. If `kit/python/bolt_app_kit/` changed, re-vendor examples with `./bolt-apps kit vendor --flat <app>`. Sign off every commit (`git commit -s`). |
 | New apps in `apps/` | **Closed for now** | Closed until the community gallery opens. Follow sections 1 to 4 below to prepare an app locally or pack for yourself with `--personal`. |
 
-## 1. Build it in Bolt
+## 1. Build it in Boltex
 
 Make the app the way you would for yourself, and use it for a few days.
 
@@ -25,11 +25,11 @@ Make the app the way you would for yourself, and use it for a few days.
 - **User App:** a `runtime: transform` or zero-script declarative `runtime: live` YAML file in your User Apps folder (Settings,
   Desktop App, User Apps, Open folder).
 
-Reference: [Extend Bolt](https://sparcle.app/docs/extend/).
+Reference: [Extend Boltex](https://sparcle.app/docs/extend/).
 
 ## 2. Write the app folder
 
-Either use **Share to gallery** in Bolt when it ships, which writes the folder for you, or
+Either use **Share to gallery** in Boltex when it ships, which writes the folder for you, or
 make it by hand:
 
 ```
@@ -65,7 +65,7 @@ Fix every error and paste both outputs into your pull request. [CHECKER.md](CHEC
 lists every finding code.
 
 `bolt-apps check apps/<id>` will replace `verify` once it is published for snippets, search
-engines and transforms (today it exits 2 and says so). It loads your app with Bolt's own
+engines and transforms (today it exits 2 and says so). It loads your app with Boltex's own
 code in a clean setup, runs your tests, works out the tier and the permissions, and looks
 for secrets and personal data. When it runs for your app, paste its output instead.
 
@@ -93,7 +93,7 @@ recognition; they do not decide whether an app is accepted.
 ## What gets rejected
 
 - Anything the checker refuses (see [CHECKER.md](CHECKER.md)).
-- Tier 3 content (commands, files, network, AI agent tools) without a Sparcle review. By default the gallery takes tier 1 and 2 only; passing `--allow-live` opts in zero-script declarative `runtime: live` apps (a non-loopback `https://` or `wss://` endpoint, `live.allowed_hosts`, and bounded actions) after review. Script (`bridge`), `http_local`, and loopback apps are not accepted in the gallery; build them for yourself with `bolt-apps pack <folder> --personal` and install by dropping the file on the Bolt launcher or Bolt Apps (not Admin settings); see [toolkit/README.md](toolkit/README.md).
+- Tier 3 content (commands, files, network, AI agent tools) without a Sparcle review. By default the gallery takes tier 1 and 2 only; passing `--allow-live` opts in zero-script declarative `runtime: live` apps (a non-loopback `https://` or `wss://` endpoint, `live.allowed_hosts`, and bounded actions) after review. Script (`bridge`), `http_local`, and loopback apps are not accepted in the gallery; build them for yourself with `bolt-apps pack <folder> --personal` and install by dropping the file on the Boltex launcher or Boltex Apps (not Admin settings); see [toolkit/README.md](toolkit/README.md).
 - Real personal data, customer data, secrets, keys, tokens or internal links.
 - An app that copies another one without adding anything, or drops the original author's
   credit (keep `derived_from`).
@@ -129,7 +129,7 @@ git push --force-with-lease
 No licence header is required in any file. The [LICENSE](LICENSE) and [NOTICE](NOTICE) files
 cover the whole repository. You may add `SPDX-License-Identifier: Apache-2.0` as a comment at
 the top of a file you write, but do not add it to existing files, and never edit the kit
-sources (`kit/python/bolt_app_kit/`) or any vendored copy (`*__bolt_app_kit.py`): Bolt pins
+sources (`kit/python/bolt_app_kit/`) or any vendored copy (`*__bolt_app_kit.py`): Boltex pins
 them by content, so a changed byte breaks them. Do not copy code or text from other projects
 or from the third-party services listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) unless its licence allows it, and say where
@@ -137,7 +137,7 @@ it came from in your pull request.
 
 ## Credit and spotlights
 
-Your name and link from `bolt-app.json` are shown on the app's card and on Bolt's install
+Your name and link from `bolt-app.json` are shown on the app's card and on Boltex's install
 screen. We feature authors in a monthly spotlight only if you tick the spotlight box in
 the pull request template; you can withdraw at any time by commenting on your pull
 request. There is no payment or prize for contributing.

@@ -1,4 +1,4 @@
-# Anatomy of a Bolt App
+# Anatomy of a Boltex App
 
 What you see in the launcher, and the exact key that draws it. Each picture has numbered call-outs; each number maps to a key in the example's YAML (`kit/examples/<id>/utilities/<id>.yaml`) and to a row in [`kit/examples/capabilities.json`](../kit/examples/capabilities.json) (table form: [`CAPABILITIES.md`](../kit/examples/CAPABILITIES.md)). Snippets are copied from the example files; elided lines are shown as `# ...`. The test `toolkit/test/docs-images.test.mjs` checks every quoted line against the file.
 

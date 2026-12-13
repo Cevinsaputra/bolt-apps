@@ -1,6 +1,6 @@
 # Compatibility
 
-What stays working when Bolt moves from one version to the next, and what an older Bolt does with an app that uses something newer.
+What stays working when Boltex by Sparcle (formerly Bolt) moves from one version to the next, and what an older version does with an app that uses something newer.
 
 ## Upgrading apps built before this change
 
