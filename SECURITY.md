@@ -8,6 +8,16 @@ Boltex by Sparcle (formerly Bolt) or in any app here.
 Email **security@sparcle.app**. Scope, response times and safe harbour are in our
 [vulnerability disclosure policy](https://sparcle.app/trust/vulnerability-disclosure/).
 
+## Bug Bounty (6-month program)
+
+From December 2026 through May 2027, Sparcle runs a focused bug bounty on Boltex's local security boundaries:
+
+- **P0 Critical ($250 to $500):** User Apps OS sandbox escape (Seatbelt, Landlock/seccomp, AppContainer), Vault or Keychain secret extraction, remote code execution via `.boltpack` or deep link, or bypassing enabled local PII masking to leak raw secrets to a cloud model.
+- **P1 High ($100 to $150):** Local API or IPC capability bypass, browser-extension bridge auth bypass, or Shadow-IT upload filter bypass on supported AI sites.
+- **P2 Medium / P3 Low:** Hall of Fame credit on [sparcle.app/trust/vulnerability-disclosure](https://sparcle.app/trust/vulnerability-disclosure/) and in release notes (no cash payout for P2/P3).
+
+A clear, reproducible proof-of-concept (PoC) is required. Automated scanner dumps without a PoC and marketing-site header/DNS reports are out of scope. See full rules at [sparcle.app/bounty](https://sparcle.app/bounty).
+
 Examples of what to report privately:
 
 - an app that does more than its listing says, or hides a permission from the checker;

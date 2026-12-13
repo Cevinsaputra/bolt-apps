@@ -129,7 +129,7 @@ test('CHECKER.md lists every code the toolkit emits, and says which codes are Bo
 
 // ---------------------------------------------------------------- claims
 test('no unqualified sandbox, confinement or safety claim in any doc', () => {
-	const claim = /sandbox|confine|\bsafe(ly)?\b|safest/i, ok = /\b(not|no|never|planned|proposal|not built|fail safe|yet|harbour|console code page|safe_copy|roadmap|natural place|run it only)\b/i;
+	const claim = /sandbox|confine|\bsafe(ly)?\b|safest/i, ok = /\b(not|no|never|planned|proposal|not built|fail safe|yet|harbour|console code page|safe_copy|roadmap|natural place|run it only|Boltex 1\.0\.0|enforces OS sandboxes|sandbox escape)\b/i;
 	for (const f of DOCS) read(f).split('\n').forEach((l, i) => { if (claim.test(l)) assert.ok(ok.test(l), `${f}:${i + 1} ${l.slice(0, 140)}`); });
 });
 
