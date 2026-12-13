@@ -9,6 +9,8 @@
 AI coding agents: read [AGENTS.md](AGENTS.md) instead; it is the same process in a stricter
 form.
 
+> **6-Month Boltex Builders Challenge ($100/month per category):** From December 2026 through May 2027, we award $100/month for the Best Boltex App merged into this repository (plus $100/month for Best Workflow Demo/Video and $100/month for Best Team/Role Agent Playbook). See rules and submission details at [sparcle.app/challenge](https://sparcle.app/challenge/).
+
 ## What are you contributing?
 
 | Contribution | Status | What to run and include |
