@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "redact-before-share",
+  "title": "Redact before you share",
+  "role": "Developers and support staff pasting logs, webhook payloads or configs into tickets and chat",
+  "saves": "Hand-checking every line for keys, tokens, emails and card numbers before you paste it somewhere shared",
+  "summary": "Type =redact and paste a log, webhook payload or config. Copy it back with secrets and personal data masked, on this device.",
+  "author": {
+    "name": "Kevin Saputra",
+    "link": "https://github.com/Cevinsaputra"
+  },
+  "tier": 2,
+  "permissions": [
+    "copies_to_clipboard",
+    "reads_launcher_input"
+  ],
+  "tests": [
+    {
+      "kind": "transform",
+      "name": "webhook payload with url credentials, bearer token, key, email and card",
+      "target": "redact",
+      "input": "POST https://demo:hunter2pass@api.example.com/v1/hooks\nAuthorization: Bearer abc123tokenvalue\n{\"event\":\"order.created\",\"api_key\":\"sk-demo-12345678\",\"customer\":\"asha@example.com\",\"card\":\"4111 1111 1111 1111\"}",
+      "expect": "POST https://[redacted]@api.example.com/v1/hooks\nAuthorization: Bearer [redacted]\n{\"event\":\"order.created\",\"api_key\":\"[redacted-api-key]\",\"customer\":\"[redacted-email]\",\"card\":\"[redacted-card]\"}"
+    },
+    {
+      "kind": "transform",
+      "name": "env style assignments and a phone number, ordinary settings untouched",
+      "target": "redact",
+      "input": "DATABASE_PASSWORD=hunter2pass\naccess_token: tok_live_1234567890\nphone +1 555 010 1234\nregion=eu-west-1",
+      "expect": "password=[redacted]\naccess_token=[redacted]\nphone [redacted-phone]\nregion=eu-west-1"
+    },
+    {
+      "kind": "transform",
+      "name": "jwt, github token and aws key shapes",
+      "target": "redact",
+      "input": "jwt eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0.c2ln and ghp_1234567890ab and AKIA1234567890AB",
+      "expect": "jwt [redacted-jwt] and [redacted-github-token] and [redacted-aws-key]"
+    },
+    {
+      "kind": "transform",
+      "name": "json password field",
+      "target": "redact",
+      "input": "{\"user\":\"asha\",\"password\": \"hunter2pass\",\"note\":\"call +1 555 010 1234\"}",
+      "expect": "{\"user\":\"asha\",\"password=[redacted]\",\"note\":\"call [redacted-phone]\"}"
+    },
+    {
+      "kind": "transform",
+      "name": "clean text passes through unchanged",
+      "target": "redact",
+      "input": "deploy ok for ACME-123 in eu-west-1, 3 retries, build 2026.12.14",
+      "expect": "deploy ok for ACME-123 in eu-west-1, 3 retries, build 2026.12.14"
+    }
+  ]
+}
