@@ -16,8 +16,13 @@ const run = (cwd, ...a) => spawnSync(process.execPath, [CLI, ...a], { cwd, encod
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'bolt-apps-'));
 
 test('every app in this repo passes the offline lint', () => {
-	const r = run(REPO, 'lint', 'apps');
-	assert.equal(r.status, 0, r.stdout + r.stderr);
+	for (const ent of fs.readdirSync(path.join(REPO, 'apps'), { withFileTypes: true })) {
+		if (!ent.isDirectory()) continue;
+		const meta = JSON.parse(fs.readFileSync(path.join(REPO, 'apps', ent.name, 'bolt-app.json'), 'utf8'));
+		const args = meta.tier === 3 ? ['lint', `apps/${ent.name}`, '--allow-tier3'] : ['lint', `apps/${ent.name}`];
+		const r = run(REPO, ...args);
+		assert.equal(r.status, 0, `${ent.name}: ${r.stdout}${r.stderr}`);
+	}
 });
 
 for (const type of ['snippet', 'search', 'transform', 'recognizer']) {

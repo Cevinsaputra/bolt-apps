@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "repo-radar",
+  "title": "Repo radar",
+  "role": "Anyone choosing or watching an open source dependency",
+  "saves": "Opening GitHub, npm, a vulnerability database and Hacker News in four tabs",
+  "summary": "Type =repo-radar owner/repo for one verdict from four sources. Copy it to join several APIs in one view.",
+  "author": {
+    "name": "Sparcle",
+    "link": "https://sparcle.app"
+  },
+  "tier": 3,
+  "permissions": [
+    "runs_commands",
+    "opens_links",
+    "copies_to_clipboard"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "requires": [
+    {
+      "interpreter": "python",
+      "min_version": "3.9"
+    }
+  ],
+  "tests": []
+}
