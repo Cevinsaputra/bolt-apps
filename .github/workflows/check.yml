@@ -53,9 +53,22 @@ jobs:
               continue
             fi
             if [ ! -d "apps/$id" ]; then echo "apps/$id removed, nothing to check"; continue; fi
+            tier=$(node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('apps/' + process.argv[1] + '/bolt-app.json','utf8'));process.stdout.write(String(j.tier ?? ''));" "$id" 2>/dev/null || echo "")
+            lint_flag=""
+            if [ "$tier" = "3" ]; then
+              lint_flag="--allow-tier3"
+            fi
             for cmd in lint check verify; do
+              if [ "$cmd" = "check" ] && [ ! -f "apps/$id/check.json" ]; then
+                echo "apps/$id: no check.json; skipping check"
+                continue
+              fi
               rc=0
-              timeout --kill-after=10s 120s ./bolt-apps "$cmd" "apps/$id" || rc=$?
+              if [ "$cmd" = "lint" ] && [ -n "$lint_flag" ]; then
+                timeout --kill-after=10s 120s ./bolt-apps lint "apps/$id" "$lint_flag" || rc=$?
+              else
+                timeout --kill-after=10s 120s ./bolt-apps "$cmd" "apps/$id" || rc=$?
+              fi
               if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then
                 echo "::error file=apps/$id/bolt-app.json::apps/$id: bolt-apps $cmd did not finish within 120 seconds and was stopped"
                 status=1

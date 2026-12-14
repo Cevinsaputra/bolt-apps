@@ -1,0 +1,96 @@
+{
+  "app": {
+    "id": "obs",
+    "chip": "obs",
+    "title": "Observability",
+    "icon": "Activity",
+    "description": "One view over your monitoring tools: services and firing alerts from every source, joined by service name. Ships on eight public demos (Prometheus, VictoriaMetrics, Grafana, Netdata, Coroot and three vendor status pages); add your own in ~/.config/obs/sources.json.",
+    "timeout": 25,
+    "service": "your monitoring sources"
+  },
+  "api": {
+    "env_file": "~/.config/obs/.env",
+    "sources_file": "~/.config/obs/sources.json",
+    "user_agent": "bolt-app-obs/1.0",
+    "call_timeout_s": 8,
+    "deadline_s": 14,
+    "max_bytes": 3000000,
+    "fixture_default": false
+  },
+  "cache": {
+    "ttl": 45,
+    "stale_max": 86400
+  },
+  "default_sources": [
+    {
+      "name": "prom-demo",
+      "type": "prometheus",
+      "url": "https://demo.promlabs.com",
+      "trend_label": "requests per second",
+      "trend_query": "sum(rate(demo_api_request_duration_seconds_count{job=\"{service}\"}[5m]))"
+    },
+    {
+      "name": "victoria-play",
+      "type": "prometheus",
+      "url": "https://play.victoriametrics.com",
+      "path": "/select/0/prometheus"
+    },
+    {
+      "name": "grafana-play",
+      "type": "grafana",
+      "url": "https://play.grafana.org"
+    },
+    {
+      "name": "netdata-london",
+      "type": "netdata",
+      "url": "https://london.my-netdata.io"
+    },
+    {
+      "name": "coroot-demo",
+      "type": "coroot",
+      "url": "https://demo.coroot.com"
+    },
+    {
+      "name": "github-status",
+      "type": "statuspage",
+      "url": "https://www.githubstatus.com"
+    },
+    {
+      "name": "cloudflare-status",
+      "type": "statuspage",
+      "url": "https://www.cloudflarestatus.com"
+    },
+    {
+      "name": "openai-status",
+      "type": "statuspage",
+      "url": "https://status.openai.com"
+    }
+  ],
+  "correlate": {
+    "window_s": 1800,
+    "strip_suffixes": [
+      "deployment",
+      "statefulset",
+      "svc",
+      "service"
+    ]
+  },
+  "trend": [
+    {
+      "label": "requests per second",
+      "query": "sum(rate(http_requests_total{job=\"{service}\"}[5m]))"
+    },
+    {
+      "label": "CPU seconds per second",
+      "query": "sum(rate(process_cpu_seconds_total{job=\"{service}\"}[5m]))"
+    },
+    {
+      "label": "share of targets up",
+      "query": "avg(up{job=\"{service}\"})"
+    }
+  ],
+  "history": {
+    "keep": 48,
+    "min_gap_s": 60
+  }
+}
