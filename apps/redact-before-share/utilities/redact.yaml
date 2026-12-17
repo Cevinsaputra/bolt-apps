@@ -25,16 +25,16 @@ transform:
     - replace: { from: "\\b(AKIA|ASIA)[0-9A-Z]{12,}", to: "[redacted-aws-key]", flags: "g" }
     - replace: { from: "\\bxox[baprs]-[A-Za-z0-9-]{8,}", to: "[redacted-slack-token]", flags: "g" }
     - replace: { from: "\\bAIza[0-9A-Za-z_-]{20,}", to: "[redacted-google-key]", flags: "g" }
-    - replace: { from: "[A-Za-z0-9_-]*password\"?\\s*[:=]\\s*\"?[^\\s\",}\\[]+", to: "password=[redacted]", flags: "gi" }
-    - replace: { from: "[A-Za-z0-9_-]*passwd\"?\\s*[:=]\\s*\"?[^\\s\",}\\[]+", to: "passwd=[redacted]", flags: "gi" }
-    - replace: { from: "[A-Za-z0-9_-]*api[_-]?key\"?\\s*[:=]\\s*\"?[^\\s\",}\\[]+", to: "api_key=[redacted]", flags: "gi" }
-    - replace: { from: "[A-Za-z0-9_-]*access[_-]?token\"?\\s*[:=]\\s*\"?[^\\s\",}\\[]+", to: "access_token=[redacted]", flags: "gi" }
-    - replace: { from: "[A-Za-z0-9_-]*refresh[_-]?token\"?\\s*[:=]\\s*\"?[^\\s\",}\\[]+", to: "refresh_token=[redacted]", flags: "gi" }
-    - replace: { from: "[A-Za-z0-9_-]*auth[_-]?token\"?\\s*[:=]\\s*\"?[^\\s\",}\\[]+", to: "auth_token=[redacted]", flags: "gi" }
-    - replace: { from: "[A-Za-z0-9_-]*client[_-]?secret\"?\\s*[:=]\\s*\"?[^\\s\",}\\[]+", to: "client_secret=[redacted]", flags: "gi" }
-    - replace: { from: "[A-Za-z0-9_-]*private[_-]?key\"?\\s*[:=]\\s*\"?[^\\s\",}\\[]+", to: "private_key=[redacted]", flags: "gi" }
-    - replace: { from: "[A-Za-z0-9_-]*secret\"?\\s*[:=]\\s*\"?[^\\s\",}\\[]+", to: "secret=[redacted]", flags: "gi" }
-    - replace: { from: "[A-Za-z0-9_-]*token\"?\\s*[:=]\\s*\"?[^\\s\",}\\[]+", to: "token=[redacted]", flags: "gi" }
+    - replace: { from: "([A-Za-z0-9_-]*password\"?\\s*[:=]\\s*\"?)[^\\s\",}\\[]+", to: "$1[redacted]", flags: "gi" }
+    - replace: { from: "([A-Za-z0-9_-]*passwd\"?\\s*[:=]\\s*\"?)[^\\s\",}\\[]+", to: "$1[redacted]", flags: "gi" }
+    - replace: { from: "([A-Za-z0-9_-]*api[_-]?key\"?\\s*[:=]\\s*\"?)[^\\s\",}\\[]+", to: "$1[redacted]", flags: "gi" }
+    - replace: { from: "([A-Za-z0-9_-]*access[_-]?token\"?\\s*[:=]\\s*\"?)[^\\s\",}\\[]+", to: "$1[redacted]", flags: "gi" }
+    - replace: { from: "([A-Za-z0-9_-]*refresh[_-]?token\"?\\s*[:=]\\s*\"?)[^\\s\",}\\[]+", to: "$1[redacted]", flags: "gi" }
+    - replace: { from: "([A-Za-z0-9_-]*auth[_-]?token\"?\\s*[:=]\\s*\"?)[^\\s\",}\\[]+", to: "$1[redacted]", flags: "gi" }
+    - replace: { from: "([A-Za-z0-9_-]*client[_-]?secret\"?\\s*[:=]\\s*\"?)[^\\s\",}\\[]+", to: "$1[redacted]", flags: "gi" }
+    - replace: { from: "([A-Za-z0-9_-]*private[_-]?key\"?\\s*[:=]\\s*\"?)[^\\s\",}\\[]+", to: "$1[redacted]", flags: "gi" }
+    - replace: { from: "([A-Za-z0-9_-]*secret\"?\\s*[:=]\\s*\"?)[^\\s\",}\\[]+", to: "$1[redacted]", flags: "gi" }
+    - replace: { from: "([A-Za-z0-9_-]*token\"?\\s*[:=]\\s*\"?)[^\\s\",}\\[]+", to: "$1[redacted]", flags: "gi" }
     - replace: { from: "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", to: "[redacted-email]", flags: "g" }
     - replace: { from: "\\b\\d{4}[ -]\\d{4}[ -]\\d{4}[ -]\\d{4}\\b", to: "[redacted-card]", flags: "g" }
     - replace: { from: "\\+\\d[\\d -]{7,}\\d", to: "[redacted-phone]", flags: "g" }
