@@ -27,7 +27,7 @@
       "name": "env style assignments and a phone number, ordinary settings untouched",
       "target": "redact",
       "input": "DATABASE_PASSWORD=hunter2pass\naccess_token: tok_live_1234567890\nphone +1 555 010 1234\nregion=eu-west-1",
-      "expect": "password=[redacted]\naccess_token=[redacted]\nphone [redacted-phone]\nregion=eu-west-1"
+      "expect": "DATABASE_PASSWORD=[redacted]\naccess_token: [redacted]\nphone [redacted-phone]\nregion=eu-west-1"
     },
     {
       "kind": "transform",
@@ -41,7 +41,7 @@
       "name": "json password field",
       "target": "redact",
       "input": "{\"user\":\"asha\",\"password\": \"hunter2pass\",\"note\":\"call +1 555 010 1234\"}",
-      "expect": "{\"user\":\"asha\",\"password=[redacted]\",\"note\":\"call [redacted-phone]\"}"
+      "expect": "{\"user\":\"asha\",\"password\": \"[redacted]\",\"note\":\"call [redacted-phone]\"}"
     },
     {
       "kind": "transform",
